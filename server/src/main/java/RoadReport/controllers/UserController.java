@@ -1,8 +1,8 @@
 package RoadReport.controllers;
 
-import RoadReport.controllers.dto.user.SelfResponseDTO;
-import RoadReport.controllers.dto.user.UserResponseDTO;
-import RoadReport.controllers.dto.user.UserUpdateDTO;
+import RoadReport.controllers.dto.SelfResponseDTO;
+import RoadReport.controllers.dto.UserResponseDTO;
+import RoadReport.controllers.dto.UserUpdateDTO;
 import RoadReport.entities.User;
 import RoadReport.security.service.RoadUserDetails;
 import RoadReport.services.core.UserService;
@@ -34,8 +34,7 @@ public class UserController {
                 roadUserDetails.getReputationScore(),
                 roadUserDetails.getBanned(),
                 roadUserDetails.getBanExpiration(),
-                roadUserDetails.getCreateDate(),
-                roadUserDetails.getRole()
+                roadUserDetails.getCreateDate()
         );
         return ResponseEntity.ok(selfResponse);
     }
@@ -54,8 +53,7 @@ public class UserController {
                 user.getId(),
                 user.getUsername(),
                 user.getReputationScore(),
-                user.getCreateDate(),
-                user.getRoles()
+                user.getCreateDate()
         );
         return ResponseEntity.ok(userResponse);
     }
@@ -83,8 +81,7 @@ public class UserController {
                 user.getReputationScore(),
                 user.getBanned(),
                 user.getBanExpiration(),
-                user.getCreateDate(),
-                user.getRoles()
+                user.getCreateDate()
         );
         return ResponseEntity.ok(selfResponse);
     }

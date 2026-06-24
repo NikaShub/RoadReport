@@ -1,4 +1,4 @@
-package RoadReport.controllers.dto.user;
+package RoadReport.controllers.dto;
 
 public record UserUpdateDTO(
         String username,

@@ -1,4 +1,4 @@
-package RoadReport.controllers.dto.report;
+package RoadReport.controllers.dto;
 
 import RoadReport.enums.ReportType;
 import org.jetbrains.annotations.NotNull;

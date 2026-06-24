@@ -1,13 +1,11 @@
 package RoadReport.controllers;
 
-import RoadReport.controllers.dto.comment.CommentRequestDTO;
-import RoadReport.controllers.dto.comment.CommentResponseDTO;
+import RoadReport.controllers.dto.CommentRequest;
+import RoadReport.controllers.dto.CommentResponse;
 import RoadReport.entities.Comment;
 import RoadReport.security.service.RoadUserDetails;
 import RoadReport.services.core.CommentService;
 import lombok.RequiredArgsConstructor;
-import org.jsoup.Jsoup;
-import org.jsoup.safety.Safelist;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -30,22 +28,15 @@ public class CommentController {
      * @param userDetails The authenticated user's details.
      * @return A {@link ResponseEntity} with HTTP status 201 (Created).
      */
-    @SuppressWarnings({"JvmTaintAnalysis"})
     @PostMapping("/reports/{reportId}/comments")
-    public ResponseEntity<CommentResponseDTO> addComment(
+    public ResponseEntity<Void> addComment(
             @PathVariable Long reportId,
-            @RequestBody CommentRequestDTO request,
+            @RequestBody CommentRequest request,
             @AuthenticationPrincipal RoadUserDetails userDetails
     ) {
-        Comment comment = commentService.addComment(userDetails.getId(), reportId, request.content());
-        CommentResponseDTO response = new CommentResponseDTO(
-                comment.getId(),
-                comment.getText(),
-                comment.getUser().getUsername(),
-                comment.getCreateDate()
-        );
+        commentService.addComment(userDetails.getId(), reportId, request.content());
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     /**
@@ -53,14 +44,14 @@ public class CommentController {
      * The returned list is ordered chronologically, newest first.
      *
      * @param reportId The ID of the report whose comments are being fetched.
-     * @return A {@link ResponseEntity} containing a list of {@link CommentResponseDTO} objects.
+     * @return A {@link ResponseEntity} containing a list of {@link CommentResponse} objects.
      */
     @GetMapping("/reports/{reportId}/comments")
-    public ResponseEntity<List<CommentResponseDTO>> getCommentsByReport(@PathVariable Long reportId) {
+    public ResponseEntity<List<CommentResponse>> getCommentsByReport(@PathVariable Long reportId) {
         List<Comment> comments = commentService.getCommentsByReport(reportId);
 
-        List<CommentResponseDTO> responseList = comments.stream()
-                .map(comment -> new CommentResponseDTO(
+        List<CommentResponse> responseList = comments.stream()
+                .map(comment -> new CommentResponse(
                         comment.getId(),
                         comment.getText(),
                         comment.getUser().getUsername(),
@@ -78,16 +69,16 @@ public class CommentController {
      * @param commentId   The ID of the comment to update.
      * @param request     The data transfer object containing the updated text.
      * @param userDetails The authenticated user's details.
-     * @return A {@link ResponseEntity} containing the updated {@link CommentResponseDTO}.
+     * @return A {@link ResponseEntity} containing the updated {@link CommentResponse}.
      */
     @PutMapping("/comments/{commentId}")
-    public ResponseEntity<CommentResponseDTO> updateComment(
+    public ResponseEntity<CommentResponse> updateComment(
             @PathVariable Long commentId,
-            @RequestBody CommentRequestDTO request,
+            @RequestBody CommentRequest request,
             @AuthenticationPrincipal RoadUserDetails userDetails
     ) {
         Comment comment = commentService.updateComment(commentId, userDetails.getId(), request.content());
-        CommentResponseDTO response = new CommentResponseDTO(
+        CommentResponse response = new CommentResponse(
                 comment.getId(),
                 comment.getText(),
                 comment.getUser().getUsername(),

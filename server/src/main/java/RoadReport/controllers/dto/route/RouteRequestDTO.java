@@ -1,6 +1,6 @@
-package RoadReport.controllers.dto.route;
+package RoadReport.controllers.dto;
 
 import java.util.List;
 
-public record RouteRequestDTO(List<double[]> waypoints) {
+public record RouteRequest(List<double[]> waypoints) {
 }

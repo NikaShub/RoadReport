@@ -135,12 +135,12 @@ public class TestVoteService {
         when(voteRepository.countByReportIdAndType(reportId, VoteType.POSITIVE)).thenReturn(3L);
         when(voteRepository.findByUserId(userId)).thenReturn(vList);
 
-        Vote findVotes = voteService.findByReportIdAndUserId(reportId, userId);
+        Optional<Vote> findVotes = voteService.findByReportIdAndUserId(reportId, userId);
         long voteCount = voteService.countByReportIdAndType(reportId, VoteType.POSITIVE);
         List<Vote> userVotes = voteService.findByUserId(userId);
 
-        assertNotNull(findVotes);
-        assertEquals(v, findVotes);
+        assertTrue(findVotes.isPresent());
+        assertEquals(v, findVotes.get());
         assertEquals(3L, voteCount);
         assertEquals(1, userVotes.size());
         assertEquals(v, userVotes.get(0));

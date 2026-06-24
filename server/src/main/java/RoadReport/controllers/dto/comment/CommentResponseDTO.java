@@ -1,8 +1,8 @@
-package RoadReport.controllers.dto.comment;
+package RoadReport.controllers.dto;
 
 import java.time.LocalDateTime;
 
-public record CommentResponseDTO(Long id,
+public record CommentResponse(Long id,
                               String content,
                               String authorUsername,
                               LocalDateTime createdAt) {

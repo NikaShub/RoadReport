@@ -1,8 +1,8 @@
-package RoadReport.controllers.dto.route;
+package RoadReport.controllers.dto;
 
 import java.util.List;
 
-public record RouteResponseDTO(double distanceMeters,
+public record RouteResponse(double distanceMeters,
                             long timeMillis,
                             List<double[]> points)
 {}

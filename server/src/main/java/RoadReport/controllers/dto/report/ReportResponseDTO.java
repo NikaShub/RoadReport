@@ -1,15 +1,12 @@
-package RoadReport.controllers.dto.report;
+package RoadReport.controllers.dto;
 
 import RoadReport.enums.ReportStatus;
 import RoadReport.enums.ReportType;
-import RoadReport.enums.VoteType;
 
 import java.time.LocalDateTime;
 
 public record ReportResponseDTO(
         Long id,
-        Long userId,
-        String authorUsername,
         ReportType type,
         String description,
         Double latitude,
@@ -17,6 +14,5 @@ public record ReportResponseDTO(
         ReportStatus status,
         Integer upvotes,
         Integer downvotes,
-        LocalDateTime createDate,
-        VoteType vote
+        LocalDateTime createDate
 ) {}

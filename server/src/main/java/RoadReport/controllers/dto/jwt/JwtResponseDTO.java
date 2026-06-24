@@ -1,4 +1,4 @@
-package RoadReport.controllers.dto.jwt;
+package RoadReport.controllers.dto;
 
 public record JwtResponseDTO (String token) {}
 

@@ -1,4 +1,4 @@
-package RoadReport.controllers.dto.vote;
+package RoadReport.controllers.dto;
 
 public record VoteResponseDTO(
         Long upvotes,
